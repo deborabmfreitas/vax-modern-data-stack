@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+venvax/
+
+# Astro local
+.astro/
+
+# dbt generated files
+vax_dbt/logs/
+vax_dbt/target/
+vax_dbt/dbt_packages/
