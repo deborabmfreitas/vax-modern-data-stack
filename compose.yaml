@@ -3,6 +3,9 @@ services:
     image: postgres:17
     container_name: vax-postgres
     restart: unless-stopped
+    networks:
+    - default
+    - vax-network
 
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -17,3 +20,7 @@ services:
 
 volumes:
   postgres_data:
+
+networks:
+  vax-network:
+    external: true

@@ -224,6 +224,9 @@ venvax/
 .astro/
 
 # dbt generated files
-vax_dbt/logs/
-vax_dbt/target/
-vax_dbt/dbt_packages/
+dbt/logs/
+dbt/target/
+dbt/dbt_packages/
+
+# Airflow generated logs
+/logs/

@@ -1,0 +1,24 @@
+services:
+  scheduler:
+    networks:
+      - airflow
+      - vax-network
+
+  api-server:
+    networks:
+      - airflow
+      - vax-network
+
+  dag-processor:
+    networks:
+      - airflow
+      - vax-network
+
+  triggerer:
+    networks:
+      - airflow
+      - vax-network
+
+networks:
+  vax-network:
+    external: true

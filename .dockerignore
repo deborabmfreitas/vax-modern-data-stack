@@ -7,3 +7,8 @@ logs/
 airflow.db
 airflow.cfg
 .astro/standalone/
+venvax/
+.astro/
+dbt/logs/
+dbt/target/
+dbt/dbt_packages/
