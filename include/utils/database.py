@@ -6,15 +6,34 @@ from psycopg.types.json import Jsonb
 
 
 def ingestao_dados_raw(registros, nome_tabela, data_extracao):
-    hook = PostgresHook(postgres_conn_id="vax_postgres")
+    if not registros:
+        raise ValueError("A carga completa precisa ter pelo menos um registro.")
 
-    comando = sql.SQL(
+    hook = PostgresHook(postgres_conn_id="vax_postgres")
+    tabela = sql.Identifier("raw", nome_tabela)
+
+    comando_criar_tabela = sql.SQL("""
+        CREATE TABLE IF NOT EXISTS {} (
+            dados JSONB NOT NULL,
+            data_extracao DATE NOT NULL
+        )
+    """).format(tabela)
+
+    comando_delete = sql.SQL("DELETE FROM {}").format(tabela)
+
+    comando_insert = sql.SQL(
         "INSERT INTO {} (dados, data_extracao) VALUES (%s, %s)"
-    ).format(sql.Identifier("raw", nome_tabela))
+    ).format(tabela)
 
     with closing(hook.get_conn()) as conexao:
+        conexao.autocommit = False
+
         with conexao.cursor() as cursor:
-            for municipio in registros[:2]:
-                cursor.execute(comando, (Jsonb(municipio), data_extracao))
+            cursor.execute("CREATE SCHEMA IF NOT EXISTS raw")
+            cursor.execute(comando_criar_tabela)
+            cursor.execute(comando_delete)
+
+            for registro in registros:
+                cursor.execute(comando_insert, (Jsonb(registro), data_extracao))
 
         conexao.commit()
