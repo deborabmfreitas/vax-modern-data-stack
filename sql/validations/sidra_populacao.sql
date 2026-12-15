@@ -1,5 +1,5 @@
 -- Conferir a quantidade de registros carregados por ano.
--- O resultado deve conter os anos esperados e contagens compatíveis com a fonte.
+-- Os anos e as contagens devem ser compatíveis com a fonte.
 SELECT
     dados ->> 'D3C' AS ano,
     COUNT(*) AS quantidade
